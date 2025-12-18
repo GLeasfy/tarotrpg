@@ -1,0 +1,101 @@
+body {
+  background: #2b2b2b;
+  color: #eee;
+  font-family: sans-serif;
+  margin: 0;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game {
+  display: flex;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 6vw;
+  margin-right: 6vw;
+}
+
+/* BARALHO */
+#deck img {
+  width: 12vw;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#deck img:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s;
+}
+
+#controls {
+  margin-top: 4vh;
+  display: flex;
+  align-items: center;
+  margin-left: 8.4vw;
+}
+
+#shuffle {
+  background: transparent;
+  color: #eee;
+  border: 1px solid #555;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+#shuffle:hover {
+  background: #444;
+}
+
+/* MESA */
+#table {
+  display: grid;
+  grid-template-columns: repeat(5, 12vw);
+  grid-template-rows: repeat(2, 50vh);
+  gap: 2vw;
+  width: 60vw;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARTA */
+.card {
+  width: 12vw;
+  height: 38vh;
+  perspective: 1000px;
+  box-shadow: #000000 0px 4px 8px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-inner img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 6px;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+}
